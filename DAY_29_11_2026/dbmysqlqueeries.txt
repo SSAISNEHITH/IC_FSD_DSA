@@ -1,0 +1,12 @@
+create database d7db1;
+use d7db1;
+create table students(
+studentId INT,
+studentName VARCHAR(100),
+age INT,
+department	VARCHAR(50),
+email	VARCHAR(100)
+);
+select * from students;
+
+1	sai	78	cse	sai@gmail.ccon
