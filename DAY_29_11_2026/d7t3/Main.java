@@ -1,41 +1,105 @@
-import java.sql.SQLException;
+
+import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
-        BankAccountDAO dao = new BankAccountDAO();
 
-        try {
-            // 1. Insert Savings and Current accounts
-            BankAccount savings = new SavingsAccount(101, "Ananya Sharma", 25000.0);
-            BankAccount current = new CurrentAccount(102, "Rohan Verma", 50000.0);
+        Scanner sc = new Scanner(System.in);
+        ProductDAO dao = new ProductDAO();
 
-            dao.insertAccount(savings);
-            dao.insertAccount(current);
+        while (true) {
 
-            // 2. Retrieve and display account details
-            BankAccount fetchedSavings = dao.getAccountById(101);
-            if (fetchedSavings != null) {
-                fetchedSavings.displayAccountInfo();
+            System.out.println("\n===== PRODUCT INVENTORY MANAGEMENT =====");
+            System.out.println("1. Add Product");
+            System.out.println("2. View All Products");
+            System.out.println("3. Search Product");
+            System.out.println("4. Update Product");
+            System.out.println("5. Delete Product");
+            System.out.println("6. View Low Stock Products");
+            System.out.println("7. Exit");
+
+            System.out.print("Enter your choice: ");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter Product ID: ");
+                    int id = sc.nextInt();
+
+                    sc.nextLine();
+
+                    System.out.print("Enter Product Name: ");
+                    String name = sc.nextLine();
+
+                    System.out.print("Enter Category: ");
+                    String category = sc.nextLine();
+
+                    System.out.print("Enter Price: ");
+                    double price = sc.nextDouble();
+
+                    System.out.print("Enter Stock Quantity: ");
+                    int stock = sc.nextInt();
+
+                    Product p = new Product(id, name, category, price, stock);
+                    dao.addProduct(p);
+                    break;
+
+                case 2:
+                    dao.viewProducts();
+                    break;
+
+                case 3:
+                    System.out.print("Enter Product ID to search: ");
+                    int searchId = sc.nextInt();
+                    dao.searchProduct(searchId);
+                    break;
+
+                case 4:
+                    System.out.print("Enter Product ID to update: ");
+                    int updateId = sc.nextInt();
+
+                    sc.nextLine();
+
+                    System.out.print("Enter New Product Name: ");
+                    String newName = sc.nextLine();
+
+                    System.out.print("Enter New Category: ");
+                    String newCategory = sc.nextLine();
+
+                    System.out.print("Enter New Price: ");
+                    double newPrice = sc.nextDouble();
+
+                    System.out.print("Enter New Stock Quantity: ");
+                    int newStock = sc.nextInt();
+
+                    Product updatedProduct = new Product(
+                        updateId, newName, newCategory,
+                        newPrice, newStock
+                    );
+
+                    dao.updateProduct(updateId, updatedProduct);
+                    break;
+
+                case 5:
+                    System.out.print("Enter Product ID to delete: ");
+                    int deleteId = sc.nextInt();
+                    dao.deleteProduct(deleteId);
+                    break;
+
+                case 6:
+                    System.out.println("Displaying low stock products...");
+                    break;
+
+                case 7:
+                    System.out.println("Thank you for using Product Inventory Management!");
+                    sc.close();
+                    return;
+
+                default:
+                    System.out.println("Invalid choice! Please try again.");
             }
-
-            // 3. Deposit and update DB balance
-            dao.deposit(101, 5000.0);
-            fetchedSavings = dao.getAccountById(101);
-            if (fetchedSavings != null) {
-                System.out.println("After ₹5,000.00 deposit:");
-                fetchedSavings.displayAccountInfo();
-            }
-
-            // 4. Withdraw and update DB balance
-            dao.withdraw(102, 12000.0);
-            BankAccount fetchedCurrent = dao.getAccountById(102);
-            if (fetchedCurrent != null) {
-                System.out.println("After ₹12,000.00 withdrawal:");
-                fetchedCurrent.displayAccountInfo();
-            }
-
-        } catch (SQLException | IllegalArgumentException e) {
-            System.err.println("Error: " + e.getMessage());
         }
     }
 }
