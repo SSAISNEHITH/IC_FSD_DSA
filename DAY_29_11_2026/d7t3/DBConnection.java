@@ -3,26 +3,19 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBConnection {
-    private static final String URL = "jdbc:mysql://localhost:3306/d7db1";
-    private static final String USER = "root";
-    private static final String PASSWORD = System.getenv("DB_PASSWORD");
-
-    public static Connection getConnection() throws SQLException {
-        if (PASSWORD == null || PASSWORD.isEmpty()) {
-            throw new SQLException("Set the DB_PASSWORD environment variable.");
-        }
-        return DriverManager.getConnection(URL, USER, PASSWORD);
-    }
-
-    public static void main(String[] args) {
-
+    static String url = "jdbc:mysql://localhost:3306/d7db1";
+    static String username = "root";
+    static String password = "24HR1A05F0@saisnehithbackbencher";
+  public static Connection getConnection() {
         try {
-            Connection conn = getConnection();
-            System.out.println("Connection Successful!");
-            conn.close();
+            Connection connection = DriverManager.getConnection(url, username, password);
+            System.out.println("Connected to the database!");
+            return connection;
 
         } catch (SQLException e) {
-            System.out.println("Connection Failed: " + e.getMessage());
+            System.out.println("Failed to connect to the database.");
+            e.printStackTrace();
+            return null;
         }
-    }
+  }
 }
