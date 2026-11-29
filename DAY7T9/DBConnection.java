@@ -2,13 +2,10 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 public class DBConnection {
+    private static final String URL = "jdbc:mysql://localhost:3306/d7db1";
+    private static final String USER = "root";
+    private static final String PASSWORD = "24HR1A05F0@saisnehithbackbencher";
     public static Connection getConnection() throws SQLException {
-        String url = System.getenv("DB_URL");
-        String user = System.getenv("DB_USER");
-        String password = System.getenv("DB_PASSWORD");
-        if (url == null || user == null || password == null) {
-            throw new SQLException("Set DB_URL, DB_USER, and DB_PASSWORD environment variables.");
-        }
-        return DriverManager.getConnection(url, user, password);
+        return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 }
