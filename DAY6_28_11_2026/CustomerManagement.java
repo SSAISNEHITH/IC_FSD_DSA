@@ -5,7 +5,11 @@ class CustomerManagement {
     public static void main(String[] args) {
         String url = "jdbc:mysql://localhost:3306/d6t1";
         String user = "root";
-        String password = "24HR1A05F0@saisnehithbackbencher";
+        String password = System.getenv("DB_PASSWORD");
+        if (password == null || password.isEmpty()) {
+            System.err.println("Set the DB_PASSWORD environment variable before running this program.");
+            return;
+        }
 
         try (
             Connection con = DriverManager.getConnection(url, user, password);
