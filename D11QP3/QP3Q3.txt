@@ -1,0 +1,12 @@
+Loop tracing:
+
+Start: x = 1
+
+Iteration 1: x = 1 * 2 = 2
+Iteration 2: x = 2 * 2 = 4
+Iteration 3: x = 4 * 2 = 8
+Iteration 4: x = 8 * 2 = 16
+Iteration 5: x = 16 * 2 = 32
+
+Final output:
+32
